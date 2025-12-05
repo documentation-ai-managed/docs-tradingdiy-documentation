@@ -1,0 +1,73 @@
+---
+title: Introduction
+description: Overview of TradingDIY and its core capabilities
+---
+
+## Getting Started
+
+TradingDIY is a comprehensive documentation platform designed specifically for trading projects. It provides an intuitive space to organize, manage, and share all your project documentation seamlessly. With powerful features tailored for trading workflows, TradingDIY helps teams collaborate efficiently on documentation needs.
+
+<Columns cols={3}>
+  <Card title="Quick Setup" icon="zap" href="getting-started">
+    Get your documentation space running in minutes with our guided setup process.
+  </Card>
+  <Card title="API Integration" icon="code" href="api-integration">
+    Connect your trading systems and automate documentation workflows.
+  </Card>
+  <Card title="Project Management" icon="folder" href="project-management">
+    Organize and manage multiple trading projects with advanced tools.
+  </Card>
+</Columns>
+
+TradingDIY supports various trading documentation types including strategy guides, API references, market analysis reports, and compliance documentation. The platform offers real-time collaboration features, version control, and customizable templates to streamline your documentation process.
+
+<Callout kind="info">To get started, create your first project and invite team members to begin documenting your trading strategies and workflows.</Callout>
+
+<Tabs>
+  <Tab title="Web Interface" icon="monitor">
+    Access TradingDIY through your web browser for a full-featured documentation experience.
+  </Tab>
+  <Tab title="API Access" icon="terminal">
+    Use our REST API to integrate documentation management into your trading applications.
+  </Tab>
+</Tabs>
+
+<Expandable title="Common Use Cases" default-open="true">
+  Trading strategy documentation
+  Market data integration guides
+  Compliance and regulatory documentation
+  API reference manuals
+  Team collaboration workflows
+</Expandable>
+
+<Steps>
+  <Step title="Sign Up" icon="user">
+    Create your TradingDIY account and verify your email address.
+  </Step>
+  <Step title="Create Project" icon="folder">
+    Set up your first trading project with customizable templates.
+  </Step>
+  <Step title="Invite Team" icon="users">
+    Add team members and assign roles for collaborative documentation.
+  </Step>
+  <Step title="Start Documenting" icon="file-text">
+    Begin creating and organizing your trading documentation.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Python,JavaScript">
+  ```python
+import tradingdiy
+
+client = tradingdiy.Client(api_key="your_api_key")
+project = client.create_project(name="Forex Trading Strategies")
+```
+  ```javascript
+const TradingDIY = require('tradingdiy');
+
+const client = new TradingDIY.Client({ apiKey: 'your_api_key' });
+const project = await client.createProject({ name: 'Forex Trading Strategies' });
+```
+</CodeGroup>
+
+Whether you're documenting algorithmic trading strategies, managing market data feeds, or creating compliance documentation, TradingDIY provides the tools you need to maintain comprehensive and up-to-date documentation for your trading operations.

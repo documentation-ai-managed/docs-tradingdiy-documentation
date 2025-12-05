@@ -1,0 +1,148 @@
+---
+title: API Integration
+description: Learn how to integrate TradingDIY with your trading systems and applications
+---
+
+## API Overview
+
+TradingDIY provides a comprehensive REST API that allows you to integrate documentation management directly into your trading workflows. The API supports programmatic access to all platform features, enabling automated documentation updates and seamless integration with trading applications.
+
+<ParamField path="project_id" param-type="string" required="true">
+  The unique identifier of the project to access.
+</ParamField>
+
+<ParamField query="format" param-type="string" required="false">
+  Response format: json or xml. Defaults to json.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for API authentication.
+</ParamField>
+
+<Tabs>
+  <Tab title="Authentication" icon="key">
+    Use API keys for secure access. Include the Authorization header with your Bearer token in all requests.
+  </Tab>
+  <Tab title="Rate Limits" icon="clock">
+    API requests are limited to 1000 per hour for free plans and 10000 per hour for paid plans.
+  </Tab>
+  <Tab title="Error Handling" icon="alert-circle">
+    All API errors return standard HTTP status codes with detailed error messages in the response body.
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Generate API Key" icon="key">
+    Log into your TradingDIY account and navigate to Settings > API Keys to generate a new key.
+  </Step>
+  <Step title="Configure Client" icon="settings">
+    Install the TradingDIY SDK and configure it with your API key and base URL.
+  </Step>
+  <Step title="Make Test Request" icon="send">
+    Send a test API request to verify your integration is working correctly.
+  </Step>
+  <Step title="Implement Features" icon="code">
+    Start integrating TradingDIY API calls into your trading application workflows.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Python,Node.js,Go">
+  ```python
+from tradingdiy import Client
+
+client = Client(api_key="your_api_key")
+
+# Create a new project
+project = client.create_project({
+    "name": "Automated Trading Strategies",
+    "description": "Documentation for algorithmic trading systems"
+})
+
+# Upload a trading strategy document
+document = client.upload_document(
+    project_id=project.id,
+    file_path="/path/to/strategy.py",
+    title="Mean Reversion Strategy"
+)
+  ```
+  ```javascript
+const TradingDIY = require('tradingdiy');
+
+const client = new TradingDIY.Client({
+  apiKey: 'your_api_key',
+  baseUrl: 'https://api.tradingdiy.com/v1'
+});
+
+// List all projects
+const projects = await client.getProjects();
+
+// Create documentation from trading data
+const doc = await client.createDocument({
+  projectId: projects[0].id,
+  title: 'Market Analysis Report',
+  content: analysisData,
+  tags: ['analysis', 'market-data']
+});
+  ```
+  ```go
+package main
+
+import (
+	"context"
+	"github.com/tradingdiy/go-sdk/client"
+)
+
+func main() {
+	c := client.NewClient("your_api_key")
+	
+	// Get project details
+	project, err := c.GetProject(context.Background(), "project_id")
+	if err != nil {
+		panic(err)
+	}
+	
+	// Update trading documentation
+	err = c.UpdateDocument(context.Background(), project.ID, "doc_id", map[string]interface{}{
+		"content": "Updated trading strategy details",
+		"version": "1.2.0",
+	})
+}
+  ```
+</CodeGroup>
+
+<Callout kind="danger">Always store your API key securely and never commit it to version control systems.</Callout>
+
+<Expandable title="Webhook Integration" default-open="true">
+  Set up webhooks to receive real-time notifications when trading documentation is updated. Configure webhook URLs in your project settings to automate workflows.
+</Expandable>
+
+<ResponseField name="id" field-type="string" required="true">
+  Unique identifier for the created resource.
+</ResponseField>
+
+<ResponseField name="created_at" field-type="string" required="true">
+  Timestamp when the resource was created in ISO 8601 format.
+</ResponseField>
+
+<ResponseField name="status" field-type="string" required="false">
+  Processing status of the operation.
+</ResponseField>
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/projects` | GET | List all projects |
+| `/projects` | POST | Create new project |
+| `/projects/{id}` | GET | Get project details |
+| `/projects/{id}` | PUT | Update project |
+| `/documents` | POST | Upload document |
+
+<Callout kind="tip">Use the API sandbox environment for testing integrations before deploying to production.</Callout>
+
+The TradingDIY API supports both synchronous and asynchronous operations, allowing you to build robust integrations that handle high-volume trading documentation updates efficiently. With comprehensive error handling and detailed logging, you can monitor API usage and troubleshoot integration issues effectively.
+
+<Update label="2024-02-10" description="API v1.1" tags={["api", "integration"]}>
+## New Features
+- Added bulk document upload endpoint
+- Improved error response formats
+- Enhanced webhook payload data
+</Update>

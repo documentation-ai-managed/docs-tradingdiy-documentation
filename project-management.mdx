@@ -1,0 +1,107 @@
+---
+title: Project Management
+description: Best practices for organizing and managing trading documentation projects
+---
+
+## Project Organization
+
+Effective project management in TradingDIY involves structuring your documentation to reflect your trading operations and team workflows. Learn how to create scalable documentation systems that grow with your trading business.
+
+<Columns cols={2}>
+  <Card title="Project Templates" icon="file-text" href="#templates">
+    Choose from pre-built templates designed for different trading scenarios.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Manage team access and collaboration features for documentation projects.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Algorithmic Trading" icon="cpu">
+    Templates for documenting automated trading strategies, backtesting results, and performance metrics.
+  </Tab>
+  <Tab title="Manual Trading" icon="user">
+    Documentation templates for discretionary trading methods and market analysis.
+  </Tab>
+  <Tab title="Compliance" icon="shield">
+    Regulatory compliance templates for audit trails and documentation requirements.
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Define Scope" icon="target">
+    Clearly outline what documentation your project will include and who the target audience is.
+  </Step>
+  <Step title="Choose Template" icon="file-text">
+    Select an appropriate template based on your trading focus and documentation needs.
+  </Step>
+  <Step title="Set Permissions" icon="lock">
+    Configure team member access levels and collaboration settings.
+  </Step>
+  <Step title="Create Structure" icon="folder">
+    Organize your documentation into logical sections and subsections.
+  </Step>
+  <Step title="Implement Workflows" icon="git-branch">
+    Set up approval processes and version control for critical documents.
+  </Step>
+</Steps>
+
+<Callout kind="info">Use project folders to categorize documentation by trading instrument, strategy type, or time period.</Callout>
+
+<ExpandableGroup>
+  <Expandable title="Permission Levels" default-open="true">
+    Owner: Full access to all project features
+    Editor: Can create and modify documents
+    Viewer: Read-only access to documentation
+    Guest: Limited access to public documents
+  </Expandable>
+  <Expandable title="Version Control" default-open="false">
+    TradingDIY automatically tracks document versions and allows rollbacks to previous states.
+  </Expandable>
+</ExpandableGroup>
+
+<CodeGroup tabs="Python,CLI">
+  ```python
+import tradingdiy
+
+# Create project with specific settings
+client = tradingdiy.Client(api_key="your_key")
+project = client.create_project({
+    "name": "Options Trading Strategies",
+    "template": "derivatives-trading",
+    "settings": {
+        "version_control": True,
+        "auto_backup": True,
+        "team_size": 5
+    }
+})
+
+# Add team members with roles
+client.add_team_member(project.id, "user@example.com", "editor")
+  ```
+  ```bash
+# CLI commands for project management
+tradingdiy projects create --name "Options Trading" --template derivatives
+tradingdiy projects add-member --project-id 123 --email user@example.com --role editor
+tradingdiy projects set-permissions --project-id 123 --public-read true
+  ```
+</CodeGroup>
+
+| Project Type | Recommended Template | Key Features |
+|--------------|---------------------|--------------|
+| Algo Trading | Algorithmic Strategies | Code integration, backtest results |
+| Manual Trading | Discretionary Methods | Market analysis, trade journals |
+| Compliance | Regulatory Docs | Audit trails, approval workflows |
+| Research | Market Analysis | Data visualization, reports |
+
+<Callout kind="success">Regular project reviews help maintain documentation quality and ensure it remains current with your trading operations.</Callout>
+
+<Update label="2024-03-05" description="Project Management v2.0" tags={["feature", "management"]}>
+## New Features
+- Advanced permission controls
+- Project analytics dashboard
+- Automated compliance checks
+## Improvements
+- Enhanced team collaboration tools
+- Better template customization options
+</Update>

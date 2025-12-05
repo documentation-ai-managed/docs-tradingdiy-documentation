@@ -1,0 +1,192 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: TradingDIY API
+  license:
+    name: MIT
+servers:
+  - url: https://api.tradingdiy.com/v1
+paths:
+  /trades:
+    get:
+      summary: Retrieve a list of all trades in the system
+      operationId: listTrades
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of trades to return
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: Successful response with list of trades
+          headers:
+            x-next:
+              description: Link to next page of results
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trades'
+        default:
+          description: Error response for failed requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Record a new trade in the documentation system
+      operationId: createTrade
+      responses:
+        201:
+          description: Trade successfully created
+        default:
+          description: Error response for failed trade creation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /trades/{tradeId}:
+    get:
+      summary: Retrieve detailed information about a specific trade
+      operationId: getTrade
+      parameters:
+        - name: tradeId
+          in: path
+          required: true
+          description: Unique identifier for the trade
+          schema:
+            type: string
+      responses:
+        200:
+          description: Detailed trade information retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trades'
+        default:
+          description: Error response when trade is not found or access denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /portfolios:
+    get:
+      summary: List all trading portfolios in the system
+      operationId: listPortfolios
+      parameters:
+        - name: status
+          in: query
+          description: Filter portfolios by current status
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          description: Successful retrieval of portfolio list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolios'
+        default:
+          description: Error response for portfolio listing failures
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new trading portfolio for documentation
+      operationId: createPortfolio
+      responses:
+        201:
+          description: Portfolio created successfully
+        default:
+          description: Error response for portfolio creation failures
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /markets:
+    get:
+      summary: Get current market data and trading information
+      operationId: getMarketData
+      responses:
+        200:
+          description: Market data retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Markets'
+        default:
+          description: Error response for market data retrieval
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Trade:
+      required:
+        - id
+        - symbol
+      properties:
+        id:
+          type: integer
+          format: int64
+        symbol:
+          type: string
+        quantity:
+          type: number
+        price:
+          type: number
+          format: float
+    Trades:
+      type: array
+      items:
+        $ref: '#/components/schemas/Trade'
+    Portfolio:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        value:
+          type: number
+          format: float
+    Portfolios:
+      type: array
+      items:
+        $ref: '#/components/schemas/Portfolio'
+    Market:
+      required:
+        - symbol
+        - price
+      properties:
+        symbol:
+          type: string
+        price:
+          type: number
+          format: float
+        volume:
+          type: integer
+    Markets:
+      type: array
+      items:
+        $ref: '#/components/schemas/Market'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

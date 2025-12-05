@@ -1,0 +1,81 @@
+---
+title: Getting Started
+description: Step-by-step guide to setting up your TradingDIY documentation space
+---
+
+## Quick Setup Guide
+
+Getting started with TradingDIY is straightforward. This guide will walk you through the initial setup process, from account creation to your first documentation project.
+
+<Steps>
+  <Step title="Create Account" icon="user">
+    Visit the TradingDIY website and click "Sign Up". Provide your email address, create a password, and complete the verification process.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your email for a verification link from TradingDIY. Click the link to activate your account.
+  </Step>
+  <Step title="Set Up Profile" icon="settings">
+    Complete your profile by adding your name, company information, and any relevant trading experience details.
+  </Step>
+  <Step title="Create First Project" icon="folder">
+    Navigate to the dashboard and click "New Project". Choose a template suitable for your trading documentation needs.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Individual Setup" icon="user">
+    For personal use, select the "Personal" plan and set up a single project for your trading documentation.
+  </Tab>
+  <Tab title="Team Setup" icon="users">
+    For team collaboration, choose the "Team" plan and invite members during the setup process.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">Use the guided setup wizard to configure your initial project settings and import existing documentation if available.</Callout>
+
+<Expandable title="Supported File Types" default-open="false">
+  Markdown files (.md)
+  Trading strategy files (.py, .js)
+  Market data exports (.csv, .json)
+  PDF reports
+  Image files for charts and diagrams
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Troubleshooting Account Creation" default-open="false">
+    If you don't receive the verification email, check your spam folder. You can resend the verification email from the login page.
+  </Expandable>
+  <Expandable title="Project Template Selection" default-open="false">
+    Choose templates based on your trading focus: Algorithmic Trading, Manual Trading, Market Analysis, or Compliance Documentation.
+  </Expandable>
+</ExpandableGroup>
+
+<CodeGroup tabs="curl,Bash">
+  ```bash
+curl -X POST https://api.tradingdiy.com/v1/projects \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "My Trading Project", "template": "algorithmic-trading"}'
+  ```
+  ```bash
+tradingdiy create-project --name "My Trading Project" --template algorithmic-trading
+  ```
+</CodeGroup>
+
+| Feature | Free Plan | Pro Plan | Enterprise Plan |
+|---------|-----------|----------|-----------------|
+| Projects | 1 | Unlimited | Unlimited |
+| Team Members | 1 | 10 | Unlimited |
+| API Access | Limited | Full | Full |
+| Storage | 100MB | 1GB | Unlimited |
+
+<Callout kind="success">Once your project is created, you can start uploading documents, creating pages, and organizing your trading documentation.</Callout>
+
+After completing the setup, you'll have access to the full TradingDIY dashboard where you can manage projects, collaborate with team members, and maintain comprehensive documentation for your trading activities. The platform automatically organizes content by type and provides search functionality to quickly find relevant information.
+
+<Update label="2024-01-15" description="Setup Guide v1.0" tags={["feature", "documentation"]}>
+## New Features
+- Added interactive setup wizard
+- Improved project template selection
+- Enhanced onboarding flow
+</Update>
